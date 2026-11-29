@@ -14,7 +14,7 @@ public interface ProductoRepository extends JpaRepository<Producto, Long> {
     // Igual, pero ignorando al producto con ese id: sirve al editar,
     // para que un producto pueda conservar su propio nombre.
 
-    boolean existsByNombreIgnoreCaseAndIdNot(String nombre, int id);
+    boolean existsByNombreIgnoreCaseAndIdNot(String nombre, Long id);
 
     List<Producto> findByStockLessThan(int stock);
 

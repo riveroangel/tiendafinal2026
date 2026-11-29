@@ -9,11 +9,13 @@ import java.util.List;
 @Service
 public class CategoriaService {
     private final CategoriaRepository categoriaRepository;
-    public CategoriaService(CategoriaRepository categoriaRepository) {
+    public CategoriaService(CategoriaRepository categoriaRepository)
+    {
         this.categoriaRepository = categoriaRepository;
     }
     //GET /categorias
-    public List<Categoria> listartodos() {
+    public List<Categoria> listarTodos()
+    {
         return categoriaRepository.findAll();
     }
 }

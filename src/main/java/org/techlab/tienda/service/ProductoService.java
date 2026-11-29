@@ -1,6 +1,7 @@
 package org.techlab.tienda.service;
 
 import org.springframework.stereotype.Service;
+import org.techlab.tienda.exception.ProductoDuplicadoExcepcion;
 import org.techlab.tienda.repository.CategoriaRepository;
 import org.techlab.tienda.repository.ProductoRepository;
 import org.techlab.tienda.exception.ProductoNoEncontradoExcepcion;
@@ -53,6 +54,10 @@ public class ProductoService {
         Validador.validarNombre(producto.getNombre());
         Validador.validarPrecio(producto.getPrecio());
         Validador.validarStock(producto.getStock());
+        // Regla de negocio: no puede haber dos productos con el mismo nombre (409)
+        if (productoRepository.existsByNombreIgnoreCase(producto.getNombre())) {
+            throw new ProductoDuplicadoExcepcion("Ya existe un producto con el nombre " + producto.getNombre());
+        }
         // El ID lo genera la base de datos.
         // null hace que Spring Data lo trate
         // como una entidad nueva y evita que intente hacer merge sobre el id 0.
@@ -64,12 +69,15 @@ public class ProductoService {
     }
     // Actualiza los campos de un producto existente después de validar los nuevos datos.
     public Producto actualizar(Long id, Producto datos) {
-        // Si el id no existe, obtenerPorId lanza la excepción
-        // y no se modifica nada
+
         Producto producto = buscarPorId(id);
         Validador.validarNombre(datos.getNombre());
         Validador.validarPrecio(datos.getPrecio());
         Validador.validarStock(datos.getStock());
+        // El nombre puede repetirse solo si es el del mismo producto
+        if (productoRepository.existsByNombreIgnoreCaseAndIdNot(datos.getNombre(), id)) {
+            throw new ProductoDuplicadoExcepcion("Ya existe un producto con el nombre " + datos.getNombre());
+        }
         // Se modifica la entidad encontrada para conservar
         // su ID y actualizar ese registro.
         producto.setNombre(datos.getNombre());

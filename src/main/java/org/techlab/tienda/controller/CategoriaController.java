@@ -15,6 +15,7 @@ import java.util.List;
 public class CategoriaController {
     private final CategoriaService categoriaService ;
     public CategoriaController(CategoriaService categoriaService)
+
     {
         this.categoriaService = categoriaService;
     }
@@ -23,6 +24,6 @@ public class CategoriaController {
     @GetMapping
     public ResponseEntity<List<Categoria>> listar() {
 
-        return ResponseEntity.ok(categoriaService.listartodos());//200
+        return ResponseEntity.ok(categoriaService.listarTodos());//200
     }
 }
