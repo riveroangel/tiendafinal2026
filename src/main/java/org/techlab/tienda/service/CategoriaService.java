@@ -18,4 +18,8 @@ public class CategoriaService {
     {
         return categoriaRepository.findAll();
     }
+    // POST: guardar una categoría
+    public Categoria guardar(Categoria categoria) {
+        return categoriaRepository.save(categoria);
+    }
 }

@@ -1,9 +1,6 @@
 package org.techlab.tienda.model;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
+import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
@@ -21,8 +18,14 @@ public class Pedido {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+
+    @Column(nullable = false) //restricciones para evitar pedido incompleto
     private LocalDate fecha;
+
+    @Column (nullable = false)//restricciones para evitar pedido incompleto
     private LocalTime hora;
+
+    @Column (nullable = false,precision = 10,scale = 2)//restricciones para evitar pedido incompleto
     private BigDecimal total;
     // Constructor vacío: lo necesita JPA
 

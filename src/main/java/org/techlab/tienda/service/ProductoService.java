@@ -104,7 +104,7 @@ public class ProductoService {
         if (producto.getCategoria() == null) {
             throw new IllegalArgumentException("La categoría es obligatoria.");
         }
-        int idCategoria = producto.getCategoria().getId();
+        Long idCategoria = producto.getCategoria().getId();
         Optional<Categoria> resultado = categoriaRepository.findById(idCategoria);
         if (resultado.isEmpty()) {
             throw new IllegalArgumentException("No existe la categoría con id " + idCategoria);
