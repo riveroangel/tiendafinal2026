@@ -13,6 +13,14 @@ public class GlobalExceptionHandler {
     System.out.println(excepcion.getMessage());
     return ResponseEntity.status(HttpStatus.NOT_FOUND).body(excepcion.getMessage());//404
 }
+    // Maneja el error cuando un producto ya existe
+@ExceptionHandler(ProductoDuplicadoExcepcion.class)
+    public ResponseEntity<String>manejarProductoDuplicado(ProductoDuplicadoExcepcion excepcion){
+    return ResponseEntity
+            .status(HttpStatus.CONFLICT)
+            .body(excepcion.getMessage());
+}
+
 @ExceptionHandler (StockInsuficienteExcepcion.class)
     public ResponseEntity<String> manejarStockInvalido(StockInsuficienteExcepcion excepcion){
     System.out.println(excepcion.getMessage());
@@ -23,5 +31,10 @@ public class GlobalExceptionHandler {
         return ResponseEntity.badRequest().body(excepcion.getMessage());
     }
 
-
+@ExceptionHandler(CategoriaDuplicadaExcepcion.class)
+    public ResponseEntity<String> manejarCategoriaDuplicada(CategoriaDuplicadaExcepcion excepcion){
+      return ResponseEntity
+              .status(HttpStatus.CONFLICT)
+              .body(excepcion.getMessage());
+}
 }
