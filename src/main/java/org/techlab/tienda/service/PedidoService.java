@@ -2,7 +2,7 @@ package org.techlab.tienda.service;
 
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-
+import org.techlab.tienda.exception.StockInsuficienteExcepcion;
 import org.techlab.tienda.model.*;
 import org.techlab.tienda.dto.PedidoCrearDTO;
 import org.techlab.tienda.dto.LineaPedidoCrearDTO;
@@ -49,9 +49,25 @@ public class PedidoService {
 
         for (LineaPedidoCrearDTO lineaDTO : dto.lineas()) {
 
-            if (lineaDTO.cantidad() == null || lineaDTO.cantidad() <= 0) {
-                throw new IllegalArgumentException("La cantidad debe ser mayor a cero");
+             //validar la linea
+            if (lineaDTO == null){
+                throw new IllegalArgumentException(
+                        "La linea de pedido no puede ser nula"
+                );
             }
+            //Validar el ID del producto
+            if (lineaDTO.productoId() == null || lineaDTO.productoId()<=0){
+               throw new IllegalArgumentException(
+                       "El id del producto deber ser valido"
+               );
+            }
+            //Validar la cantidad
+            if (lineaDTO.cantidad()== null || lineaDTO.cantidad()<=0){
+                throw new IllegalArgumentException(
+                        "La cantidad debe ser mayor a cero"
+                );
+            }
+
 
             Producto producto = productoRepository.findById(lineaDTO.productoId())
                     .orElseThrow(() ->
@@ -59,7 +75,7 @@ public class PedidoService {
 
             // Comprobar stock disponible
             if (producto.getStock() < lineaDTO.cantidad()) {
-                throw new IllegalStateException(
+                throw new StockInsuficienteExcepcion(
                         "Stock insuficiente para: " + producto.getNombre());
             }
 
@@ -89,6 +105,7 @@ public class PedidoService {
 
         // Asociar las líneas al pedido
         for (LineaDePedido linea : lineas) {
+
             linea.setPedido(pedidoGuardado);
         }
 
