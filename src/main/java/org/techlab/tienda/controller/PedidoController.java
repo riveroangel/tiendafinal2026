@@ -1,0 +1,29 @@
+package org.techlab.tienda.controller;
+
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+import org.techlab.tienda.dto.PedidoCrearDTO;
+import org.techlab.tienda.model.Pedido;
+import org.techlab.tienda.service.PedidoService;
+
+@RestController
+@RequestMapping("/api/v1/pedidos")
+public class PedidoController {
+    private final PedidoService pedidoService;
+
+    public PedidoController(PedidoService pedidoService){
+        this.pedidoService = pedidoService;
+    }
+    @PostMapping
+    public ResponseEntity<Pedido> crearPedido(@RequestBody PedidoCrearDTO dto) {
+
+        Pedido pedido = pedidoService.crearPedido(dto);
+
+        return ResponseEntity.status(HttpStatus.CREATED).body(pedido);
+    }
+
+}
